@@ -1,3 +1,274 @@
-@use "./variables.scss" as *;
+// === page layout ===
+.page > #quartz-body {
+  max-width: 750px;
+  margin: 4rem auto;
+}
+.page > #quartz-body .page-header {
+  margin: 0;
+}
 
-// put your custom CSS here!
+
+// === cursor ===
+body {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Crect width='9' height='9' fill='%23ef4444'/%3E%3C/svg%3E") 4 4, auto;
+}
+
+a, button, [role="button"] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13'%3E%3Crect width='13' height='13' fill='%23ef4444'/%3E%3C/svg%3E") 6 6, pointer;
+}
+
+// shrink on press, anywhere: 9 -> 5
+:active:not(input):not(textarea) {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5'%3E%3Crect width='5' height='5' fill='%23dc2626'/%3E%3C/svg%3E") 2 2, auto;
+}
+
+// interactive elements: 13 -> 9
+:is(a, button, [role="button"]):active {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Crect width='9' height='9' fill='%23dc2626'/%3E%3C/svg%3E") 4 4, pointer;
+}
+
+
+// === selection ===
+::selection {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--darkgray);
+}
+
+:is(h1, h2, h3, a, strong, code, code *, pre)::selection {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--dark);
+}
+
+:root[saved-theme="dark"] {
+  ::selection {
+    background: rgba(239, 68, 68, 0.42);
+    color: var(--darkgray);
+  }
+
+  :is(h1, h2, h3, a, strong, code, code *, pre)::selection {
+    background: rgba(239, 68, 68, 0.42);
+    color: var(--dark);
+  }
+}
+
+
+// === base text ===
+body {
+  font-size: 1rem;
+  text-transform: lowercase;
+}
+
+pre,
+code,
+kbd {
+  text-transform: none;
+}
+
+code {
+  font-size: 1.1rem;
+}
+
+article p,
+article li {
+  color: var(--darkgray);
+  margin: 1.25rem 0;
+}
+
+a,
+strong,
+b,
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 400;
+}
+
+strong,
+b {
+  color: var(--dark);
+}
+
+
+// remove header icon
+:is(h1, h2, h3, h4, h5, h6) > a[href^="#"] {
+  display: none;
+}
+
+
+// === graph ===
+// hide default quartz "Graph View" text
+.graph h3 {
+  font-size: 0;
+}
+
+.graph h3::after {
+  content: "constellation";
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--dark);
+}
+
+
+// === title bar ===
+.page-title,
+.page-title a {
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--dark);
+  text-decoration: none;
+}
+
+button.darkmode {
+  width: 16px;
+  height: 16px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header svg {
+  width: 16px;
+  height: 16px;
+}
+
+
+// === name ===
+h1 {
+  font-size: 1.25rem;
+  color: var(--dark);
+  margin: 0;
+}
+
+
+// === article title ===
+.article-title {
+  margin-top: 2rem;
+}
+
+// handles only the homepage, where .article-title isnt rendered
+body[data-slug="index"] .center > article {
+  margin-top: 2rem;
+}
+
+
+// === section labels ===
+article h2 {
+  font-size: 0.875rem;
+  color: var(--dark);
+  margin: 2.5rem 0 1.25rem;
+}
+
+
+// === tags ===
+.content-meta {
+  margin: 0;
+}
+
+ul.tags a,
+ul.tags a:hover {
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+
+ul.tags a:hover {
+  color: var(--dark);
+}
+
+
+// === links: highlighter wipe ===
+a,
+a.internal,
+a.external {
+  color: var(--dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: var(--gray);
+
+  padding: 0 0.2em;
+  margin: 0 -0.2em;
+  border-radius: 3px;
+
+  background-image: linear-gradient(rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.2));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  background-position: right center; // exits to the right
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+
+  transition:
+    background-size 300ms ease,
+    text-decoration-color 300ms ease;
+}
+
+a:hover,
+a.internal:hover,
+a.external:hover {
+  background-size: 100% 100%;
+  background-position: left center; // enters from the left
+  text-decoration-color: transparent;
+}
+
+:root[saved-theme="dark"] a,
+:root[saved-theme="dark"] a.internal,
+:root[saved-theme="dark"] a.external {
+  background-image: linear-gradient(rgba(239, 68, 68, 0.42), rgba(239, 68, 68, 0.42));
+}
+
+
+// === contact row ===
+#contact + p a {
+  margin-right: 1.25rem;
+}
+
+.content-meta {
+  text-transform: lowercase;
+  font-size: 0.875rem;
+  color: var(--gray);
+}
+
+// date on tag pages
+.page-listing .meta {
+  text-transform: lowercase;
+  font-size: 0.875rem;
+  color: var(--gray);
+}
+
+
+// === hr ===
+hr {
+  border: none;
+  text-align: center;
+  margin: 1.5rem 0;
+  height: auto;
+  background: var(--light, #ffffff);
+}
+
+hr::after {
+    content: "∴"; /* U+2234 Therefore */
+    font-size: 1.75rem;
+    color: var(--secondary);
+}
+
+
+// === tables ===
+table {
+  margin: 1.25rem 0;
+  width: 100%;
+}
+
+thead,
+tr {
+    font-size: 1rem;
+}
+
+thead,
+th {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--dark);
+}
+
