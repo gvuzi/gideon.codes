@@ -36,6 +36,6 @@ a first-person shooter about surviving software development
 [[torus knot audio visualizer|torus knot audio visualizer]]
 three.js particles driven by web audio
 
-## contact
+## elsewhere
 
-[gideonc [at] utexas [dot] edu](mailto:gideonc@utexas.edu) [in/gideoncallagan](https://linkedin.com/in/gideoncallagan)
+[gideonc [at] utexas [dot] edu](mailto:gideonc@utexas.edu) [in/gideoncallagan](https://linkedin.com/in/gideoncallagan) [gh/gvuzi](https://github.com/gvuzi)
